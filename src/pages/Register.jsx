@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client.js';
+import VanRoad from '../components/VanRoad.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { DEPARTMENT_GROUPS } from '../constants.js';
 
@@ -20,7 +21,7 @@ function RulePattern() {
 function FieldIcon({ path }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
-      strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5 text-ink-400">
+      strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px] text-ink-500">
       <path d={path} />
     </svg>
   );
@@ -34,7 +35,7 @@ const ICON_BUILDING = 'M4 21V6l8-3 8 3v15M4 21h16M9 21v-4h6v4M9 10h.01M9 14h.01M
 
 function BrandPanel() {
   return (
-    <div className="relative hidden md:flex md:w-[40%] bg-navy-900 flex-col justify-between overflow-hidden px-12 py-14">
+    <div className="relative hidden md:flex md:w-[40%] hero-bg flex-col justify-between overflow-hidden px-12 py-14">
       <div className="relative">
         <p className="text-xs text-white/50 tracking-wide">ระบบสารบรรณอิเล็กทรอนิกส์</p>
       </div>
@@ -52,7 +53,7 @@ function BrandPanel() {
       </div>
 
       <div className="relative">
-        <div className="h-px bg-white/15 mb-4" />
+        <VanRoad className="mb-5" />
         <p className="text-xs text-white/40 leading-relaxed">
           กรอกข้อมูลให้ครบถ้วนเพื่อใช้ยื่นคำขอใช้รถตู้ในนามหน่วยงานของท่าน
         </p>
@@ -112,7 +113,7 @@ export default function Register() {
 
           <form
             onSubmit={handleSubmit}
-            className="bg-paper-100 md:bg-transparent rounded-xl md:rounded-none shadow-card md:shadow-none border border-ink-900/6 md:border-0 px-8 py-9 md:px-0 md:py-0 space-y-4"
+            className="rise bg-paper-100 rounded-2xl shadow-card border border-ink-900/6 border-t-4 border-t-gold-500 px-8 py-9 space-y-4"
           >
             <div className="mb-2">
               <h2 className="font-display text-2xl text-ink-900">สมัครสมาชิก</h2>
@@ -176,7 +177,7 @@ export default function Register() {
 
             <button
               type="submit" disabled={loading}
-              className="w-full bg-navy-800 text-white rounded-md py-3 text-sm font-medium hover:bg-navy-900 active:bg-navy-950 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full bg-navy-800 text-white rounded-lg py-3 text-sm font-medium lift hover:bg-navy-900 active:bg-navy-950 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {loading && <Spinner />}
               {loading ? 'กำลังสมัครสมาชิก...' : 'สมัครสมาชิก'}

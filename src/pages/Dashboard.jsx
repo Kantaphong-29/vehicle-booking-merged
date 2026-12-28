@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
 import StatCard from '../components/StatCard.jsx';
+import VanRoad from '../components/VanRoad.jsx';
 import BookingRow from '../components/BookingRow.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
@@ -27,7 +28,26 @@ export default function Dashboard() {
       title={`สวัสดี, ${user?.name || ''}`}
       subtitle={isStaff ? 'ภาพรวมคำขอใช้รถทั้งหมดในระบบ' : 'ภาพรวมคำขอใช้รถของคุณ'}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div className="rise hero-bg rounded-2xl text-white px-6 pt-5 pb-3 mb-6 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm text-gold-300">
+              {new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+            <p className="text-lg mt-1">
+              {loading ? 'กำลังตรวจคำขอ...' : counts.pending > 0
+                ? `มีคำขอรออนุมัติ ${counts.pending} รายการ`
+                : 'ไม่มีคำขอค้างอนุมัติ'}
+            </p>
+          </div>
+          <Link to={isStaff ? '/approvals' : '/new'} className="lift bg-gold-500 text-navy-900 rounded-lg px-4 py-2 text-sm font-semibold">
+            {isStaff ? 'ไปหน้ารออนุมัติ' : 'ยื่นคำขอใช้รถ'}
+          </Link>
+        </div>
+        <VanRoad className="mt-2" />
+      </div>
+
+      <div className="rise-list grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <StatCard label="คำขอทั้งหมด" value={counts.total} accent="navy" to="/bookings" />
         <StatCard label="รออนุมัติ" value={counts.pending} accent="amber" to="/bookings?status=PENDING" />
         <StatCard label="อนุมัติแล้ว" value={counts.approved} accent="sage" to="/bookings?status=APPROVED" />
@@ -49,7 +69,7 @@ export default function Dashboard() {
       ) : bookings.length === 0 ? (
         <EmptyState isStaff={isStaff} />
       ) : (
-        <div className="space-y-3">
+        <div className="rise-list space-y-3">
           {bookings.slice(0, 5).map((b) => (
             <BookingRow key={b.id} booking={b} showRequester={isStaff} />
           ))}

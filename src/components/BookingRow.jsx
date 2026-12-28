@@ -14,10 +14,16 @@ export default function BookingRow({ booking, showRequester }) {
   return (
     <Link
       to={`/bookings/${booking.id}`}
-      className="block bg-paper-100 border border-ink-900/8 rounded-lg px-5 py-4 shadow-card hover:border-navy-600/50 transition-colors"
+      className="lift block bg-paper-100 border border-ink-900/8 rounded-xl px-5 py-4 shadow-card hover:border-navy-600/50"
     >
       <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
+        <div className="hidden sm:flex shrink-0 w-16 flex-col items-center rounded-lg overflow-hidden border border-navy-800/20">
+          <span className="w-full text-center text-xs text-white bg-navy-800 py-0.5">
+            {new Date(booking.startDateTime).toLocaleDateString('th-TH', { month: 'short' })}
+          </span>
+          <span className="font-display text-2xl text-navy-800 py-1">{new Date(booking.startDateTime).getDate()}</span>
+        </div>
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-xs text-ink-500 mb-1">คำขอเลขที่ #{String(booking.id).padStart(5, '0')}</p>
           <p className="font-display text-base text-ink-900 truncate">
             {PURPOSE_LABELS[booking.purpose] || booking.purpose}

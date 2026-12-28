@@ -38,12 +38,12 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }) {
   }
 
   const linkClass = ({ isActive }) =>
-    `flex items-center gap-3 rounded-md text-sm font-medium transition-colors ${
+    `flex items-center gap-3 rounded-lg text-sm font-medium transition-all ${
       collapsed ? 'md:justify-center md:px-0 md:py-2.5 px-4 py-2.5' : 'px-4 py-2.5'
     } ${
       isActive
-        ? 'bg-navy-100 text-navy-800 border-l-[3px] border-navy-700 -ml-[3px] pl-[19px]'
-        : 'text-ink-600 hover:bg-navy-50 hover:text-navy-800 border-l-[3px] border-transparent -ml-[3px] pl-[19px]'
+        ? 'bg-white/15 text-white border-l-[3px] border-gold-500 -ml-[3px] pl-[19px]'
+        : 'text-white/70 hover:bg-white/10 hover:text-white hover:translate-x-1 border-l-[3px] border-transparent -ml-[3px] pl-[19px]'
     } ${collapsed ? 'md:!pl-0 md:!ml-0 md:!border-0' : ''}`;
 
   const navItems = [
@@ -68,29 +68,29 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }) {
       )}
 
       <aside className={`
-        bg-navy-100 border-r border-ink-900/8 flex flex-col min-h-screen transition-all duration-200
+        hero-bg flex flex-col min-h-screen transition-all duration-200
         fixed inset-y-0 left-0 z-50 w-60
         ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
         md:static md:translate-x-0 md:shrink-0
         ${collapsed ? 'md:w-16' : 'md:w-60'}
       `}>
-        <div className={`py-5 border-b border-ink-900/8 flex items-center px-5 justify-between ${collapsed ? 'md:px-2 md:justify-center' : ''}`}>
+        <div className={`py-5 border-b border-white/15 flex items-center px-5 justify-between ${collapsed ? 'md:px-2 md:justify-center' : ''}`}>
           <div className={`min-w-0 ${collapsed ? 'md:hidden' : ''}`}>
-            <p className="font-display text-base leading-tight text-navy-800 truncate">ระบบจองรถตู้</p>
-            <p className="text-xs text-ink-500 mt-1 leading-relaxed">
+            <p className="font-display text-base leading-tight text-white truncate">ระบบจองรถตู้</p>
+            <p className="text-xs text-white/60 mt-1 leading-relaxed">
               คณะศึกษาศาสตร์ มหาวิทยาลัยศิลปากร
             </p>
           </div>
           <button
             onClick={toggleCollapsed}
             title={collapsed ? 'ขยายเมนู' : 'ย่อเมนู'}
-            className="shrink-0 w-7 h-7 hidden md:flex items-center justify-center rounded-md text-ink-500 hover:bg-navy-50 hover:text-navy-800 transition-colors"
+            className="shrink-0 w-7 h-7 hidden md:flex items-center justify-center rounded-md text-white/70 hover:bg-white/10 hover:text-white transition-colors"
           >
             <Icon path={collapsed ? ICONS.expand : ICONS.collapse} className="w-4 h-4" />
           </button>
           <button
             onClick={onClose}
-            className="shrink-0 w-7 h-7 flex md:hidden items-center justify-center rounded-md text-ink-500 hover:bg-navy-50"
+            className="shrink-0 w-7 h-7 flex md:hidden items-center justify-center rounded-md text-white/70 hover:bg-white/10"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="w-4 h-4">
               <path d="M18 6 6 18M6 6l12 12" />

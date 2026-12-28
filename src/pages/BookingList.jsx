@@ -44,7 +44,7 @@ export default function BookingList() {
           ไม่พบคำขอในหมวดนี้
         </p>
       ) : (
-        <div className="space-y-3">
+        <div key={status} className="rise-list space-y-3">
           {bookings.map((b) => (
             <BookingRow key={b.id} booking={b} showRequester={isStaff} />
           ))}
@@ -58,9 +58,9 @@ function FilterChip({ active, onClick, children }) {
   return (
     <button
       onClick={onClick}
-      className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+      className={`lift px-4 py-2 rounded-full text-xs font-medium border ${
         active
-          ? 'bg-navy-800 text-paper-50 border-navy-800'
+          ? 'bg-navy-800 text-white border-navy-800 ring-2 ring-gold-300'
           : 'bg-paper-100 text-ink-600 border-ink-900/10 hover:border-navy-800/40'
       }`}
     >

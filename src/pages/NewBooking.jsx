@@ -151,7 +151,7 @@ export default function NewBooking() {
         ? `เลขที่คำขอ #${String(id).padStart(5, '0')}`
         : 'กรอกรายละเอียดภารกิจให้ครบถ้วนเพื่อการพิจารณาอนุมัติ'}
     >
-      <form onSubmit={handleSubmit} className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 max-w-2xl space-y-6">
+      <form onSubmit={handleSubmit} className="rise step-list bg-paper-100 border border-ink-900/8 border-t-4 border-t-gold-500 rounded-2xl shadow-card p-5 sm:p-7 max-w-2xl space-y-6">
 
         <Section title="วัตถุประสงค์การเดินทาง">
           <Select label="วัตถุประสงค์" value={form.purpose} onChange={set('purpose')} required>
@@ -241,7 +241,7 @@ export default function NewBooking() {
 
         <div className="flex items-center gap-4">
           <button type="submit" disabled={loading}
-            className="flex-1 bg-navy-800 text-white rounded-md py-2.5 text-sm font-medium hover:bg-navy-900 transition-colors disabled:opacity-60">
+            className="flex-1 bg-navy-800 text-white lift rounded-lg py-3 text-sm font-medium hover:bg-navy-900 disabled:opacity-60">
             {loading
               ? (isEdit ? 'กำลังบันทึก...' : 'กำลังส่งคำขอ...')
               : (isEdit ? 'บันทึกการแก้ไข' : 'ส่งคำขอใช้รถ')}
@@ -261,7 +261,7 @@ export default function NewBooking() {
 function Section({ title, children }) {
   return (
     <div className="space-y-3 pb-6 border-b border-ink-900/8 last:border-0 last:pb-0">
-      <h3 className="font-display text-sm text-navy-800 tracking-wide">{title}</h3>
+      <h3 className="step-title font-display text-base text-navy-800">{title}</h3>
       <div className="space-y-3">{children}</div>
     </div>
   );

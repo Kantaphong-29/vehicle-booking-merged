@@ -26,8 +26,9 @@ export default function Topbar({ title, subtitle }) {
   }
 
   return (
-    <header className="flex items-center justify-between px-8 py-6 border-b border-ink-900/10 bg-paper-50/80 backdrop-blur">
-      <div>
+    <header className="flex items-center justify-between px-8 py-6 border-b border-ink-900/10 bg-white relative">
+      <span className="absolute left-0 -bottom-px h-[3px] w-32 bg-gold-500" aria-hidden="true" />
+      <div className="rise">
         <h1 className="font-display text-2xl text-ink-900">{title}</h1>
         {subtitle && <p className="text-sm text-ink-500 mt-1">{subtitle}</p>}
       </div>
@@ -42,7 +43,7 @@ export default function Topbar({ title, subtitle }) {
             {user.avatarUrl ? (
               <img src={user.avatarUrl} alt={user.name} className="w-10 h-10 rounded-full object-cover border border-ink-900/10" />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-navy-800 text-white font-display flex items-center justify-center text-sm">
+              <div className="w-10 h-10 rounded-full bg-navy-800 text-white ring-2 ring-gold-300 ring-offset-2 font-display flex items-center justify-center text-sm">
                 {initial}
               </div>
             )}

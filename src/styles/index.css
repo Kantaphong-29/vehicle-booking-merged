@@ -11,7 +11,7 @@ body {
   background-size: 22px 22px;
 }
 
-h1, h2, h3 { font-family: '"Noto Serif Thai"', serif; }
+h1, h2, h3 { font-family: "Prompt", sans-serif; }
 
 /* โฟกัสที่มองเห็นได้ชัดเจนสำหรับการใช้งานผ่านคีย์บอร์ด */
 :focus-visible {
@@ -41,4 +41,37 @@ h1, h2, h3 { font-family: '"Noto Serif Thai"', serif; }
   border-radius: 2px;
   opacity: 0.5;
   pointer-events: none;
+}
+
+/* ===== ลูกเล่น ===== */
+.hero-bg { background: linear-gradient(135deg, #0F2E56 0%, #1B4F91 100%); }
+.van-road { position: relative; height: 64px; overflow: hidden; }
+.van-drive { position: absolute; bottom: 3px; width: 96px; left: 0; animation: drive 11s linear infinite; }
+.van-bounce { animation: bounce-van .5s ease-in-out infinite alternate; }
+.van-wheel { animation: spin .7s linear infinite; }
+.road-line { position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, #F0C36B 0 18px, transparent 18px 34px);
+  animation: road .8s linear infinite; }
+@keyframes drive { from { left: -100px; } to { left: 100%; } }
+@keyframes bounce-van { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+@keyframes road { to { background-position: -34px 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-10deg) scale(1.7); } to { opacity: 1; transform: rotate(-3deg) scale(1); } }
+.rise { animation: rise .45s ease-out both; }
+.rise-list > * { animation: rise .45s ease-out both; }
+.rise-list > :nth-child(2) { animation-delay: .07s; }
+.rise-list > :nth-child(3) { animation-delay: .14s; }
+.rise-list > :nth-child(4) { animation-delay: .21s; }
+.rise-list > :nth-child(n+5) { animation-delay: .28s; }
+.stamp { animation: stamp-in .4s .25s cubic-bezier(.2,1.4,.5,1) both; }
+.lift { transition: transform .2s, box-shadow .2s, border-color .2s; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,46,86,.13); }
+.step-list { counter-reset: step; }
+.step-title { counter-increment: step; display: flex; align-items: center; gap: 10px; }
+.step-title::before { content: counter(step); width: 26px; height: 26px; border-radius: 999px; flex: none;
+  display: grid; place-items: center; background: #153F73; color: #F0C36B; font-size: 12px; font-weight: 600; }
+/* ผู้ที่ปิดภาพเคลื่อนไหว: ให้รถจอดนิ่งตรงกลาง */
+@media (prefers-reduced-motion: reduce) {
+  .van-drive, .van-bounce, .van-wheel, .road-line, .rise, .rise-list > *, .stamp { animation: none !important; }
+  .van-drive { left: calc(50% - 48px); }
 }

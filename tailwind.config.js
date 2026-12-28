@@ -32,8 +32,8 @@ export default {
         amber: { 600: "#B7791F", 100: "#FCF1DC" }, // รออนุมัติ
       },
       fontFamily: {
-        display: ['"IBM Plex Sans Thai"', "sans-serif"],
-        body: ['"IBM Plex Sans Thai"', "sans-serif"],
+        display: ['"Prompt"', "sans-serif"],
+        body: ['"Sarabun"', "sans-serif"],
         mono: ['"IBM Plex Mono"', "monospace"],
       },
       boxShadow: {

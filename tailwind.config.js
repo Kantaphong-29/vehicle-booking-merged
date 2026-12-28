@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
@@ -18,14 +19,16 @@ export default {
           500: "#E0A526", // ทอง - ใช้ประดับเล็กน้อยเท่านั้น (โลโก้/สถานะ)
           600: "#B9840F",
         },
+        // ค่าจริงของ paper/ink อยู่ใน src/styles/index.css (มีชุดโหมดสว่างและมืด)
         paper: {
-          50: "#F4F6F9", // พื้นหลังหน้าเว็บ - เทาอมฟ้าอ่อนแบบพอร์ทัล
-          100: "#FFFFFF", // พื้นหลังการ์ด - ขาวสะอาด
+          50: "rgb(var(--paper-50) / <alpha-value>)",
+          100: "rgb(var(--paper-100) / <alpha-value>)",
         },
         ink: {
-          900: "#1B2430",
-          600: "#4A5568",
-          500: "#6B7280",
+          900: "rgb(var(--ink-900) / <alpha-value>)",
+          600: "rgb(var(--ink-600) / <alpha-value>)",
+          500: "rgb(var(--ink-500) / <alpha-value>)",
+          300: "rgb(var(--ink-300) / <alpha-value>)",
         },
         sage: { 600: "#2F8558", 100: "#E3F3E9" }, // อนุมัติ
         brick: { 600: "#C22B22", 100: "#FBE7E5" }, // ปฏิเสธ

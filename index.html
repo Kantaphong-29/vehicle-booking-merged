@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ระบบจองรถตู้ออนไลน์ | คณะศึกษาศาสตร์ มหาวิทยาลัยศิลปากร</title>
+    <script>
+      // ตั้งโหมดสีก่อนหน้าเว็บแสดงผล กันจอกะพริบ
+      (function () {
+        var t;
+        try { t = localStorage.getItem('vb_theme'); } catch (e) {}
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>

@@ -1,3 +1,4 @@
+import ThemeToggle from '../components/ThemeToggle.jsx';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client.js';
@@ -102,6 +103,7 @@ export default function Register() {
   return (
     <div className="min-h-screen flex bg-navy-900 md:bg-paper-50">
       <BrandPanel />
+      <ThemeToggle className="fixed top-4 right-4 z-30" />
 
       <div className="flex-1 flex items-center justify-center px-4 py-10 md:px-10">
         <div className="w-full max-w-[440px]">

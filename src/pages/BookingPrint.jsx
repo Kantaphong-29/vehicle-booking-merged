@@ -10,6 +10,14 @@ export default function BookingPrint() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // หน้าเอกสารคงเป็นโหมดสว่าง แล้วคืนค่าเดิมเมื่อออกจากหน้า
+  useEffect(() => {
+    const root = document.documentElement;
+    const wasDark = root.classList.contains('dark');
+    root.classList.remove('dark');
+    return () => { if (wasDark) root.classList.add('dark'); };
+  }, []);
+
   useEffect(() => {
     let objectUrl;
     setLoading(true);

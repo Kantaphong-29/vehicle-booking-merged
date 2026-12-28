@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 
 const ROLE_LABELS = { USER: 'อาจารย์ / บุคลากร', STAFF: 'ผู้ควบคุมหน่วยยานพาหนะ', ADMIN: 'ผู้ดูแลระบบ' };
@@ -33,6 +34,8 @@ export default function Topbar({ title, subtitle }) {
         {subtitle && <p className="text-sm text-ink-500 mt-1">{subtitle}</p>}
       </div>
 
+      <div className="flex items-center gap-4 ml-4">
+      <ThemeToggle />
       {user && (
         <div className="relative" ref={menuRef}>
           <button onClick={() => setOpen(!open)} className="flex items-center gap-3">
@@ -72,6 +75,7 @@ export default function Topbar({ title, subtitle }) {
           )}
         </div>
       )}
+      </div>
     </header>
   );
 }

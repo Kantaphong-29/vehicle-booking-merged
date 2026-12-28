@@ -121,3 +121,17 @@ h1, h2, h3 { font-family: "Sarabun", sans-serif; font-weight: 600; }
 @layer base {
   .dark *, .dark ::before, .dark ::after { border-color: rgb(var(--ink-900) / 0.12); }
 }
+
+/* ===== หน้าจอโทรศัพท์ ===== */
+@media (max-width: 639px) {
+  /* ตัวอักษร 16px กันไม่ให้ iPhone ซูมเข้าเองตอนแตะช่องกรอก */
+  input, select, textarea { font-size: 16px !important; }
+  /* ตารางรถว่าง: ให้เห็นครบ 7 วันในจอเดียว */
+  .avail-table { table-layout: fixed; }
+  .avail-table th, .avail-table td { padding-left: 2px; padding-right: 2px; }
+  .avail-table th:first-child { width: 76px; }
+  .avail-table th:first-child, .avail-table td:first-child { padding-left: 6px; padding-right: 4px; }
+  .avail-table td:first-child { white-space: normal; font-size: 12px; line-height: 1.35; }
+  .avail-table td:first-child > div > span { display: none; }
+  .avail-table th span.rounded-full { width: 26px; height: 26px; }
+}

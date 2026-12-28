@@ -31,13 +31,13 @@ export default function AdminDashboard() {
         <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
       ) : stats && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5 sm:mb-8">
             <StatCard label="จำนวนคำขอวันนี้" value={stats.todayRequests} accent="navy" to="/bookings" />
             <StatCard label="รถตู้ที่พร้อมใช้งาน" value={stats.availableVehicles} accent="sage" to="/manage-fleet" />
             <StatCard label="คำขอรออนุมัติ" value={stats.pendingApprovals} accent="amber" to="/approvals" />
           </div>
 
-          <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7">
+          <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7">
             <h2 className="font-display text-lg text-ink-900 mb-1">กราฟสรุปสถิติการใช้รถตู้รายเดือน</h2>
             <p className="text-xs text-ink-500 mb-6">นับจากคำขอที่ได้รับการอนุมัติแล้ว ย้อนหลัง 6 เดือน</p>
 

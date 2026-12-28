@@ -64,7 +64,7 @@ export default function ManageUsers() {
 
   return (
     <AppLayout title="จัดการผู้ใช้งาน" subtitle="กำหนดสิทธิ์การเข้าถึงระบบและจัดการบัญชีผู้ใช้งาน">
-      <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 max-w-4xl mx-auto">
+      <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7 max-w-4xl mx-auto">
         {error && <p className="text-sm text-brick-600 bg-brick-100 rounded-md px-3 py-2 mb-5">{error}</p>}
 
         {loading ? (
@@ -74,15 +74,15 @@ export default function ManageUsers() {
         ) : (
           <div className="space-y-2">
             {users.map((u) => (
-              <div key={u.id} className="flex items-center justify-between gap-4 px-4 py-3 bg-paper-50 border border-ink-900/8 rounded-md">
+              <div key={u.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 px-4 py-3 bg-paper-50 border border-ink-900/8 rounded-md">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-ink-900 truncate">
+                  <p className="text-sm font-medium text-ink-900 break-words sm:truncate">
                     {u.name} {u.id === currentUser.id && <span className="text-xs text-ink-500">(คุณ)</span>}
                   </p>
-                  <p className="text-xs text-ink-500 mt-0.5 truncate">{u.email} {u.department ? `· ${u.department}` : ''}</p>
+                  <p className="text-xs text-ink-500 mt-0.5 break-all sm:truncate">{u.email} {u.department ? `· ${u.department}` : ''}</p>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   <select
                     value={u.role}
                     disabled={savingId === u.id || u.id === currentUser.id}

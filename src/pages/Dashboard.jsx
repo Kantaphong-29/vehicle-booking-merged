@@ -47,7 +47,7 @@ export default function Dashboard() {
         <VanRoad className="mt-2" />
       </div>
 
-      <div className="rise-list grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div className="rise-list grid grid-cols-3 gap-2 sm:gap-4 mb-5 sm:mb-8">
         <StatCard label="คำขอทั้งหมด" value={counts.total} accent="navy" to="/bookings" />
         <StatCard label="รออนุมัติ" value={counts.pending} accent="amber" to="/bookings?status=PENDING" />
         <StatCard label="อนุมัติแล้ว" value={counts.approved} accent="sage" to="/bookings?status=APPROVED" />

@@ -5,7 +5,7 @@ import { useAuth } from '../api/AuthContext.jsx';
 
 const ROLE_LABELS = { USER: 'อาจารย์ / บุคลากร', STAFF: 'ผู้ควบคุมหน่วยยานพาหนะ', ADMIN: 'ผู้ดูแลระบบ' };
 
-export default function Topbar({ title, subtitle }) {
+export default function Topbar({ title, subtitle, onMenu }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -27,14 +27,24 @@ export default function Topbar({ title, subtitle }) {
   }
 
   return (
-    <header className="flex items-center justify-between px-8 py-6 border-b border-ink-900/10 bg-white relative">
+    <header className="flex items-center justify-between px-3 py-3 md:px-8 md:py-6 border-b border-ink-900/10 bg-white relative">
       <span className="absolute left-0 -bottom-px h-[3px] w-32 bg-gold-500" aria-hidden="true" />
-      <div className="rise">
-        <h1 className="font-display text-2xl text-ink-900">{title}</h1>
-        {subtitle && <p className="text-sm text-ink-500 mt-1">{subtitle}</p>}
+      <button
+        type="button"
+        onClick={onMenu}
+        className="md:hidden shrink-0 mr-2.5 w-10 h-10 flex items-center justify-center rounded-md border border-ink-900/10 text-ink-600"
+        aria-label="เปิดเมนู"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="w-5 h-5">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div className="rise flex-1 min-w-0">
+        <h1 className="font-display text-lg md:text-2xl leading-snug text-ink-900 break-words">{title}</h1>
+        {subtitle && <p className="hidden sm:block text-sm text-ink-500 mt-1">{subtitle}</p>}
       </div>
 
-      <div className="flex items-center gap-4 ml-4">
+      <div className="flex shrink-0 items-center gap-2 md:gap-4 ml-2 md:ml-4">
       <ThemeToggle />
       {user && (
         <div className="relative" ref={menuRef}>

@@ -112,7 +112,7 @@ export default function BookingDetail() {
       title="รายละเอียดคำขอใช้รถ"
       subtitle={`เลขที่คำขอ #${String(booking.id).padStart(5, "0")}`}
     >
-      <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 max-w-2xl mx-auto">
+      <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7 max-w-2xl mx-auto">
         <div className="flex items-start justify-between mb-6">
           <div>
             <p className="font-display text-lg text-ink-900">{PURPOSE_LABELS[booking.purpose] || booking.purpose}</p>

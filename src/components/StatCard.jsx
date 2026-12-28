@@ -31,12 +31,12 @@ export default function StatCard({ label, value, accent = 'navy', to }) {
 
   const content = (
     <>
-      <p className="text-sm text-ink-500 mb-1">{label}</p>
-      <p className={`font-display text-4xl font-semibold ${text}`}>{shown}</p>
+      <p className="text-xs sm:text-sm leading-snug text-ink-500 mb-1">{label}</p>
+      <p className={`font-display text-3xl sm:text-4xl font-semibold mt-auto ${text}`}>{shown}</p>
     </>
   );
 
-  const baseClass = `bg-paper-100 border border-ink-900/8 border-t-4 ${border} rounded-xl px-5 py-4 shadow-card block`;
+  const baseClass = `bg-paper-100 border border-ink-900/8 border-t-4 ${border} rounded-xl px-3 py-3 sm:px-5 sm:py-4 shadow-card flex flex-col`;
 
   if (to) return <Link to={to} className={`${baseClass} lift`}>{content}</Link>;
   return <div className={baseClass}>{content}</div>;

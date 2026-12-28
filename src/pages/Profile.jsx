@@ -96,7 +96,7 @@ export default function Profile() {
       <div className="max-w-2xl mx-auto space-y-6">
 
         {/* ข้อมูลโปรไฟล์ */}
-        <form onSubmit={handleProfileSubmit} className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 space-y-5">
+        <form onSubmit={handleProfileSubmit} className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7 space-y-5">
           <h2 className="font-display text-lg text-ink-900">ข้อมูลโปรไฟล์</h2>
 
           <div className="flex items-center gap-5">
@@ -177,7 +177,7 @@ export default function Profile() {
         </form>
 
         {/* เปลี่ยนรหัสผ่าน */}
-        <form onSubmit={handlePasswordSubmit} className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 space-y-5">
+        <form onSubmit={handlePasswordSubmit} className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7 space-y-5">
           <h2 className="font-display text-lg text-ink-900">เปลี่ยนรหัสผ่าน</h2>
 
           <div>

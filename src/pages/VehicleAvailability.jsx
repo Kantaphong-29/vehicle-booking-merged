@@ -248,7 +248,7 @@ export default function VehicleAvailability() {
         </div>
       ) : (
         <div className="overflow-x-auto bg-paper-100 border border-ink-900/8 rounded-xl shadow-card">
-          <table className="border-collapse w-full text-sm">
+          <table className="avail-table border-collapse w-full text-sm">
             <thead>
               <tr>
                 <th className="sticky left-0 z-10 bg-navy-900 border-b border-r border-navy-900/40 px-4 py-3.5 text-left text-white/70 font-medium w-32 text-xs tracking-wide">

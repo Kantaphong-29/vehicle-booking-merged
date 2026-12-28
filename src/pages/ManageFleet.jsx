@@ -97,7 +97,7 @@ function VehicleSection({ token }) {
   }
 
   return (
-    <section className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7">
+    <section className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7">
       <div className="flex items-center justify-between mb-5">
         <h2 className="font-display text-lg text-ink-900">รถตู้ทั้งหมด</h2>
         {!showAddForm && (
@@ -241,7 +241,7 @@ function DriverSection({ token }) {
   }
 
   return (
-    <section className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7">
+    <section className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7">
       <div className="flex items-center justify-between mb-5">
         <h2 className="font-display text-lg text-ink-900">พนักงานขับรถทั้งหมด</h2>
         {!showAddForm && (

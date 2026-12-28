@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {
-  createBooking, getBookings, getBookingById,
+  createBooking, updateBooking, getBookings, getBookingById,
   approveBooking, rejectBooking, cancelBooking, getAvailableVehicles,
   getBookingPdf, getVehicleCalendar, getAdminStats
 } = require('../controllers/bookingController');
@@ -15,6 +15,7 @@ router.post('/', authorize('USER'), createBooking);           // อาจาร
 router.get('/', getBookings);                                  // USER เห็นของตัวเอง / STAFF-ADMIN เห็นทั้งหมด
 router.get('/:id', getBookingById);
 router.get('/:id/pdf', getBookingPdf); // ดาวน์โหลด/แสดง PDF ฟอร์มจริงที่กรอกข้อมูลแล้ว
+router.patch('/:id', updateBooking);                        // เจ้าของคำขอแก้ไข (เฉพาะรออนุมัติ)
 router.patch('/:id/approve', authorize('STAFF', 'ADMIN'), approveBooking);
 router.patch('/:id/reject', authorize('STAFF', 'ADMIN'), rejectBooking);
 router.patch('/:id/cancel', authorize('USER'), cancelBooking);

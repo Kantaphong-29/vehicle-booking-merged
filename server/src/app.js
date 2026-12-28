@@ -1,3 +1,6 @@
+// เซิร์ฟเวอร์ (Vercel) ใช้ UTC เป็นค่าเริ่มต้น แต่ฟอร์มส่งวัน-เวลาแบบไม่ระบุเขตเวลามา จึงกำหนดเป็นเวลาไทย
+process.env.TZ = 'Asia/Bangkok';
+
 const express = require('express');
 const cors = require('cors');
 

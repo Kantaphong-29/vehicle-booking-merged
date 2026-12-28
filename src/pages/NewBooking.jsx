@@ -108,6 +108,10 @@ export default function NewBooking() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    if (!form.controllerName.trim()) {
+      setError('กรุณากรอกชื่อผู้ควบคุมการไปราชการ');
+      return;
+    }
     setLoading(true);
     try {
       const pickupLocation = form.pickupLocation === 'อื่น ๆ'
@@ -204,7 +208,7 @@ export default function NewBooking() {
 
         <Section title="ผู้ควบคุมการไปราชการ">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="ชื่อผู้ควบคุม" value={form.controllerName} onChange={set('controllerName')} />
+            <Field label="ชื่อผู้ควบคุม *" value={form.controllerName} onChange={set('controllerName')} required />
             <Field label="เบอร์โทรศัพท์" value={form.controllerPhone} onChange={set('controllerPhone')} />
           </div>
         </Section>

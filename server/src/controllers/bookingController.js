@@ -20,6 +20,10 @@ async function createBooking(req, res) {
       });
     }
 
+    if (!controllerName?.trim()) {
+      return res.status(400).json({ message: 'กรุณากรอกชื่อผู้ควบคุมการไปราชการ' });
+    }
+
     if (passengers && passengers.length > MAX_PASSENGERS) {
       return res.status(400).json({
         message: `จำนวนผู้ร่วมเดินทางต้องไม่เกิน ${MAX_PASSENGERS} คนต่อคัน`
@@ -54,6 +58,73 @@ async function createBooking(req, res) {
     res.status(201).json({ message: 'ส่งคำขอใช้รถสำเร็จ รอการอนุมัติ', booking });
   } catch (err) {
     res.status(500).json({ message: 'เกิดข้อผิดพลาดในการสร้างคำขอ', error: err.message });
+  }
+}
+
+// PATCH /api/bookings/:id
+// เจ้าของคำขอแก้ไขคำขอของตัวเอง ได้เฉพาะตอนที่ยังรออนุมัติ
+async function updateBooking(req, res) {
+  try {
+    const id = Number(req.params.id);
+    const {
+      purpose, purposeDetail, destination, street, province, route,
+      startDateTime, endDateTime, pickupLocation, tripType,
+      speakerName, speakerPhone, controllerName, controllerPhone,
+      budgetSource, passengers
+    } = req.body;
+
+    const booking = await prisma.booking.findUnique({ where: { id } });
+    if (!booking) return res.status(404).json({ message: 'ไม่พบคำขอนี้' });
+    if (booking.requesterId !== req.user.id) {
+      return res.status(403).json({ message: 'คุณไม่มีสิทธิ์แก้ไขคำขอนี้' });
+    }
+    if (booking.status !== 'PENDING') {
+      return res.status(400).json({ message: 'แก้ไขได้เฉพาะคำขอที่รออนุมัติ' });
+    }
+
+    if (!purpose || !destination || !startDateTime || !endDateTime) {
+      return res.status(400).json({
+        message: 'กรุณากรอกวัตถุประสงค์, สถานที่ไปราชการ และวัน-เวลาไป-กลับให้ครบถ้วน'
+      });
+    }
+    if (!controllerName?.trim()) {
+      return res.status(400).json({ message: 'กรุณากรอกชื่อผู้ควบคุมการไปราชการ' });
+    }
+    if (passengers && passengers.length > MAX_PASSENGERS) {
+      return res.status(400).json({
+        message: `จำนวนผู้ร่วมเดินทางต้องไม่เกิน ${MAX_PASSENGERS} คนต่อคัน`
+      });
+    }
+
+    const updated = await prisma.booking.update({
+      where: { id },
+      data: {
+        purpose,
+        purposeDetail,
+        destination,
+        street,
+        province,
+        route,
+        startDateTime: new Date(startDateTime),
+        endDateTime: new Date(endDateTime),
+        pickupLocation,
+        tripType,
+        speakerName,
+        speakerPhone,
+        controllerName: controllerName.trim(),
+        controllerPhone,
+        budgetSource,
+        // แทนที่รายชื่อผู้ร่วมเดินทางชุดเดิมด้วยชุดใหม่
+        ...(passengers
+          ? { passengers: { deleteMany: {}, create: passengers.map((name) => ({ name })) } }
+          : {})
+      },
+      include: { passengers: true }
+    });
+
+    res.json({ message: 'บันทึกการแก้ไขเรียบร้อย', booking: updated });
+  } catch (err) {
+    res.status(500).json({ message: 'เกิดข้อผิดพลาดในการแก้ไขคำขอ', error: err.message });
   }
 }
 
@@ -338,6 +409,7 @@ async function getAdminStats(req, res) {
 
 module.exports = {
   createBooking,
+  updateBooking,
   getBookings,
   getBookingById,
   approveBooking,

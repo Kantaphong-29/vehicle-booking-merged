@@ -21,7 +21,7 @@ export default function AppLayout({ title, subtitle, children }) {
           </button>
         </div>
         <Topbar title={title} subtitle={subtitle} />
-        <main className="px-4 py-6 md:px-8 md:py-8 max-w-6xl">{children}</main>
+        <main className="px-4 py-6 md:px-8 md:py-8 w-full max-w-6xl mx-auto">{children}</main>
       </div>
     </div>
   );

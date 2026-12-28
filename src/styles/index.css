@@ -30,7 +30,7 @@ body {
   background-size: 22px 22px;
 }
 
-h1, h2, h3 { font-family: "Prompt", sans-serif; }
+h1, h2, h3 { font-family: "Sarabun", sans-serif; font-weight: 600; }
 
 /* โฟกัสที่มองเห็นได้ชัดเจนสำหรับการใช้งานผ่านคีย์บอร์ด */
 :focus-visible {

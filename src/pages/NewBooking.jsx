@@ -151,7 +151,7 @@ export default function NewBooking() {
         ? `เลขที่คำขอ #${String(id).padStart(5, '0')}`
         : 'กรอกรายละเอียดภารกิจให้ครบถ้วนเพื่อการพิจารณาอนุมัติ'}
     >
-      <form onSubmit={handleSubmit} className="rise step-list bg-paper-100 border border-ink-900/8 border-t-4 border-t-gold-500 rounded-2xl shadow-card p-5 sm:p-7 max-w-2xl space-y-6">
+      <form onSubmit={handleSubmit} className="rise step-list bg-paper-100 border border-ink-900/8 border-t-4 border-t-gold-500 rounded-2xl shadow-card p-5 sm:p-7 max-w-2xl mx-auto space-y-6">
 
         <Section title="วัตถุประสงค์การเดินทาง">
           <Select label="วัตถุประสงค์" value={form.purpose} onChange={set('purpose')} required>

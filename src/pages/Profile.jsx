@@ -93,7 +93,7 @@ export default function Profile() {
 
   return (
     <AppLayout title="โปรไฟล์ของฉัน" subtitle="จัดการข้อมูลส่วนตัวและความปลอดภัยของบัญชี">
-      <div className="max-w-2xl space-y-6">
+      <div className="max-w-2xl mx-auto space-y-6">
 
         {/* ข้อมูลโปรไฟล์ */}
         <form onSubmit={handleProfileSubmit} className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 space-y-5">

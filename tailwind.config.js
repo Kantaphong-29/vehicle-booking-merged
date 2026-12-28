@@ -35,9 +35,9 @@ export default {
         amber: { 600: "#B7791F", 100: "#FCF1DC" }, // รออนุมัติ
       },
       fontFamily: {
-        display: ['"Prompt"', "sans-serif"],
+        display: ['"Sarabun"', "sans-serif"],
         body: ['"Sarabun"', "sans-serif"],
-        mono: ['"IBM Plex Mono"', "monospace"],
+        mono: ['"IBM Plex Mono"', '"Sarabun"', "monospace"],
       },
       boxShadow: {
         card: "0 1px 2px rgba(15,46,86,0.04), 0 4px 14px rgba(15,46,86,0.06)",

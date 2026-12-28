@@ -64,7 +64,7 @@ export default function ManageUsers() {
 
   return (
     <AppLayout title="จัดการผู้ใช้งาน" subtitle="กำหนดสิทธิ์การเข้าถึงระบบและจัดการบัญชีผู้ใช้งาน">
-      <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 max-w-4xl">
+      <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-7 max-w-4xl mx-auto">
         {error && <p className="text-sm text-brick-600 bg-brick-100 rounded-md px-3 py-2 mb-5">{error}</p>}
 
         {loading ? (

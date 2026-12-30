@@ -69,12 +69,24 @@ export const api = {
     ),
 
   getVehicles: (token) => request("/vehicles", { token }),
+  createVehicle: (token, payload) =>
+    request("/vehicles", { method: "POST", body: payload, token }),
+  updateVehicle: (token, id, payload) =>
+    request(`/vehicles/${id}`, { method: "PUT", body: payload, token }),
+  deleteVehicle: (token, id) =>
+    request(`/vehicles/${id}`, { method: "DELETE", token }),
   getUsers: (token) => request("/users", { token }),
   updateUserRole: (token, id, role) =>
     request(`/users/${id}/role`, { method: "PATCH", body: { role }, token }),
   deleteUser: (token, id) =>
     request(`/users/${id}`, { method: "DELETE", token }),
   getDrivers: (token) => request("/drivers", { token }),
+  createDriver: (token, payload) =>
+    request("/drivers", { method: "POST", body: payload, token }),
+  updateDriver: (token, id, payload) =>
+    request(`/drivers/${id}`, { method: "PUT", body: payload, token }),
+  deleteDriver: (token, id) =>
+    request(`/drivers/${id}`, { method: "DELETE", token }),
 
   getVehicleCalendar: (token, startDate, endDate) => request(`/bookings/calendar?start=${startDate}&end=${endDate}`, { token }),
 

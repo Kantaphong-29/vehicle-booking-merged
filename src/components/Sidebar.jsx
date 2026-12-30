@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { Van } from './VanRoad.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 
 const ICONS = {
@@ -68,18 +69,16 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }) {
       )}
 
       <aside className={`
-        hero-bg flex flex-col min-h-screen transition-all duration-200
+        hero-bg flex flex-col h-screen overflow-y-auto transition-all duration-200
         fixed inset-y-0 left-0 z-50 w-60
         ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
-        md:static md:translate-x-0 md:shrink-0
+        md:sticky md:top-0 md:translate-x-0 md:shrink-0
         ${collapsed ? 'md:w-16' : 'md:w-60'}
       `}>
         <div className={`py-5 border-b border-white/15 flex items-center px-5 justify-between ${collapsed ? 'md:px-2 md:justify-center' : ''}`}>
           <div className={`min-w-0 ${collapsed ? 'md:hidden' : ''}`}>
-            <p className="font-display text-base leading-tight text-white truncate">ระบบจองรถตู้</p>
-            <p className="text-xs text-white/60 mt-1 leading-relaxed">
-              คณะศึกษาศาสตร์ มหาวิทยาลัยศิลปากร
-            </p>
+            <img src="/logo.png" alt="คณะศึกษาศาสตร์ มหาวิทยาลัยศิลปากร" className="h-8 w-auto" />
+            <p className="font-display text-sm text-gold-300 mt-2.5">ระบบจองรถตู้ออนไลน์</p>
           </div>
           <button
             onClick={toggleCollapsed}
@@ -106,6 +105,11 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }) {
             </NavLink>
           ))}
         </nav>
+
+        <div className={`shrink-0 px-5 pb-5 ${collapsed ? 'md:px-2' : ''}`} aria-hidden="true">
+          <Van className={collapsed ? 'w-16 md:w-11' : 'w-16'} />
+          <div className="h-[3px] rounded-full" style={{ background: 'repeating-linear-gradient(90deg, #F0C36B 0 14px, transparent 14px 26px)' }} />
+        </div>
       </aside>
     </>
   );

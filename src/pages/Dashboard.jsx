@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 import StatCard from '../components/StatCard.jsx';
 import VanRoad from '../components/VanRoad.jsx';
 import BookingRow from '../components/BookingRow.jsx';
@@ -28,13 +30,13 @@ export default function Dashboard() {
       title={`สวัสดี, ${user?.name || ''}`}
       subtitle={isStaff ? 'ภาพรวมคำขอใช้รถทั้งหมดในระบบ' : 'ภาพรวมคำขอใช้รถของคุณ'}
     >
-      <div className="rise hero-bg rounded-2xl text-white px-6 pt-5 pb-3 mb-6 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="rise hero-sky rounded-2xl text-white overflow-hidden mb-6 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 pt-5">
           <div>
-            <p className="text-sm text-gold-300">
+            <p className="text-sm text-gold-100">
               {new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
-            <p className="text-lg mt-1">
+            <p className="text-lg sm:text-xl mt-1">
               {loading ? 'กำลังตรวจคำขอ...' : counts.pending > 0
                 ? `มีคำขอรออนุมัติ ${counts.pending} รายการ`
                 : 'ไม่มีคำขอค้างอนุมัติ'}
@@ -44,7 +46,7 @@ export default function Dashboard() {
             {isStaff ? 'ไปหน้ารออนุมัติ' : 'ยื่นคำขอใช้รถ'}
           </Link>
         </div>
-        <VanRoad className="mt-2" />
+        <VanRoad className="-mt-1" />
       </div>
 
       <div className="rise-list grid grid-cols-3 gap-2 sm:gap-4 mb-5 sm:mb-8">
@@ -65,9 +67,18 @@ export default function Dashboard() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       ) : bookings.length === 0 ? (
-        <EmptyState isStaff={isStaff} />
+        <EmptyState
+          title="ยังไม่มีคำขอใช้รถ"
+          hint={isStaff ? 'เมื่อมีผู้ยื่นคำขอ รายการจะปรากฏที่นี่' : 'เริ่มยื่นคำขอใช้รถตู้สำหรับภารกิจของคุณได้เลย'}
+        >
+          {!isStaff && (
+            <Link to="/new" className="inline-block bg-navy-800 text-white rounded-md px-4 py-2 text-sm font-medium hover:bg-navy-700">
+              ยื่นคำขอใช้รถ
+            </Link>
+          )}
+        </EmptyState>
       ) : (
         <div className="rise-list space-y-3">
           {bookings.slice(0, 5).map((b) => (
@@ -76,21 +87,5 @@ export default function Dashboard() {
         </div>
       )}
     </AppLayout>
-  );
-}
-
-function EmptyState({ isStaff }) {
-  return (
-    <div className="border border-dashed border-ink-900/15 rounded-lg px-6 py-10 text-center">
-      <p className="text-ink-900 font-medium mb-1">ยังไม่มีคำขอใช้รถ</p>
-      <p className="text-sm text-ink-500 mb-4">
-        {isStaff ? 'เมื่อมีผู้ยื่นคำขอ รายการจะปรากฏที่นี่' : 'เริ่มยื่นคำขอใช้รถตู้สำหรับภารกิจของคุณได้เลย'}
-      </p>
-      {!isStaff && (
-        <Link to="/new" className="inline-block bg-navy-800 text-paper-50 rounded-md px-4 py-2 text-sm font-medium hover:bg-navy-700">
-          ยื่นคำขอใช้รถ
-        </Link>
-      )}
-    </div>
   );
 }

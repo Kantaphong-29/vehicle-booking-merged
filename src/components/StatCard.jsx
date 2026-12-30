@@ -19,6 +19,14 @@ function useCountUp(target) {
   return typeof target === 'number' ? n : target;
 }
 
+const ICONS = {
+  navy: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  amber: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
+  sage: 'M8.5 12.5 11 15l5-5.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
+};
+
+const CHIPS = { navy: 'bg-navy-100', gold: 'bg-gold-100', sage: 'bg-sage-100', amber: 'bg-amber-100' };
+
 export default function StatCard({ label, value, accent = 'navy', to }) {
   const accents = {
     navy: ['text-navy-800', 'border-t-navy-800'],
@@ -32,7 +40,14 @@ export default function StatCard({ label, value, accent = 'navy', to }) {
   const content = (
     <>
       <p className="text-xs sm:text-sm leading-snug text-ink-500 mb-1">{label}</p>
-      <p className={`font-display text-3xl sm:text-4xl font-semibold mt-auto ${text}`}>{shown}</p>
+      <div className={`flex items-end justify-between mt-auto ${text}`}>
+        <p className="font-display text-3xl sm:text-4xl font-semibold">{shown}</p>
+        <span className={`hidden sm:flex w-11 h-11 rounded-full items-center justify-center ${CHIPS[accent] || CHIPS.navy}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+            <path d={ICONS[accent] || ICONS.navy} />
+          </svg>
+        </span>
+      </div>
     </>
   );
 

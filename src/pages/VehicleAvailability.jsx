@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import AppLayout from '../components/AppLayout.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
+import VehicleTimeline from '../components/VehicleTimeline.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
 
-const DAY_LABELS = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา']; // เริ่มจันทร์ ตามปฏิทินไทย
 const MONTH_NAMES = [
   'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
   'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
@@ -63,7 +65,9 @@ function VanIcon() {
 }
 
 export default function VehicleAvailability() {
-  const { token } = useAuth();
+  const { user, token } = useAuth();
+  const canBook = user?.role === 'USER';
+  const [selectedDay, setSelectedDay] = useState(() => (new Date().getDay() + 6) % 7);
   const [weekStart, setWeekStart] = useState(() => getMonday(new Date()));
   const [vehicles, setVehicles] = useState([]);
   const [bookings, setBookings] = useState([]);
@@ -102,6 +106,7 @@ export default function VehicleAvailability() {
   }
   function goThisWeek() {
     setWeekStart(getMonday(new Date()));
+    setSelectedDay((new Date().getDay() + 6) % 7);
   }
 
   function isBooked(vehicleId, day) {
@@ -124,7 +129,7 @@ export default function VehicleAvailability() {
   // สรุปสถิติวันนี้
   const isTodayInWeek = weekDays.some((d) => isSameDay(d, today));
   const availableToday = isTodayInWeek
-    ? vehicles.filter((v) => !isBooked(v.id, today)).length
+    ? vehicles.filter((v) => v.status !== 'MAINTENANCE' && !isBooked(v.id, today)).length
     : null;
   const totalBookedThisWeek = vehicles.reduce(
     (sum, v) => sum + weekDays.filter((d) => isBooked(v.id, d)).length,
@@ -206,7 +211,10 @@ export default function VehicleAvailability() {
             type="date"
             value={toISODate(weekStart)}
             onChange={(e) => {
-              if (e.target.value) setWeekStart(getMonday(new Date(e.target.value)));
+              if (!e.target.value) return;
+              const picked = new Date(`${e.target.value}T00:00:00`);
+              setWeekStart(getMonday(picked));
+              setSelectedDay((picked.getDay() + 6) % 7);
             }}
             className="text-xs text-ink-600 bg-transparent border border-ink-900/10 rounded-md px-2 py-1.5 outline-none hover:border-navy-600 cursor-pointer"
           />
@@ -214,12 +222,12 @@ export default function VehicleAvailability() {
 
         <p className="font-display text-base text-ink-900">{headerLabel}</p>
 
-        <div className="flex items-center gap-4 text-xs text-ink-600 bg-paper-100 border border-ink-900/8 rounded-lg px-3.5 py-2 shadow-card">
+        <div className="hidden lg:flex items-center gap-4 text-xs text-ink-600 bg-paper-100 border border-ink-900/8 rounded-lg px-3.5 py-2 shadow-card">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-sage-100 border border-sage-600 inline-block" /> ว่าง
+            <span className="w-2 h-2 rounded-full bg-sage-600 inline-block" /> ว่าง
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-brick-100 border border-brick-600 inline-block" /> ไม่ว่าง
+            <span className="w-6 h-3 rounded-sm bg-navy-800 border-l-[3px] !border-gold-500 inline-block" /> มีการเดินทาง
           </span>
         </div>
       </div>
@@ -232,87 +240,19 @@ export default function VehicleAvailability() {
       )}
 
       {loading ? (
-        <div className="bg-paper-100 border border-ink-900/8 rounded-xl shadow-card px-6 py-16 flex flex-col items-center gap-3">
-          <svg className="w-6 h-6 animate-spin text-navy-700" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" opacity="0.25" />
-            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
-        </div>
+        <Loading />
       ) : vehicles.length === 0 ? (
-        <div className="text-sm text-ink-500 border border-dashed border-ink-900/15 rounded-xl px-6 py-16 text-center bg-paper-100">
-          <div className="w-12 h-12 rounded-full bg-navy-800/8 text-navy-800 flex items-center justify-center mx-auto mb-3">
-            <VanIcon />
-          </div>
-          ยังไม่มีรถตู้ในระบบ
-        </div>
+        <EmptyState title="ยังไม่มีรถตู้ในระบบ" />
       ) : (
-        <div className="overflow-x-auto bg-paper-100 border border-ink-900/8 rounded-xl shadow-card">
-          <table className="avail-table border-collapse w-full text-sm">
-            <thead>
-              <tr>
-                <th className="sticky left-0 z-10 bg-navy-900 border-b border-r border-navy-900/40 px-4 py-3.5 text-left text-white/70 font-medium w-32 text-xs tracking-wide">
-                  รถตู้
-                </th>
-                {weekDays.map((d, i) => {
-                  const isToday = isSameDay(d, today);
-                  const isWeekend = i >= 5;
-                  return (
-                    <th
-                      key={i}
-                      className={`border-b border-navy-900/40 px-2 py-2.5 text-center ${
-                        isToday ? 'bg-navy-800' : isWeekend ? 'bg-navy-900/95' : 'bg-navy-900'
-                      }`}
-                    >
-                      <div className="flex flex-col items-center gap-1">
-                        <span className={`text-[11px] ${isWeekend ? 'text-white/50' : 'text-white/60'}`}>{DAY_LABELS[i]}</span>
-                        <span
-                          className={`w-8 h-8 flex items-center justify-center rounded-full font-display text-sm ${
-                            isToday ? 'bg-white text-navy-900 font-semibold' : 'text-white'
-                          }`}
-                        >
-                          {d.getDate()}
-                        </span>
-                      </div>
-                    </th>
-                  );
-                })}
-              </tr>
-            </thead>
-            <tbody>
-              {vehicles.map((v, rowIdx) => (
-                <tr key={v.id} className="group">
-                  <td className={`sticky left-0 z-10 border-r border-b border-ink-900/8 px-4 py-3 text-ink-900 font-medium whitespace-nowrap group-hover:bg-navy-50 transition-colors ${
-                    rowIdx % 2 === 0 ? 'bg-paper-100' : 'bg-paper-50'
-                  }`}>
-                    <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-md bg-navy-800/8 text-navy-800 flex items-center justify-center shrink-0">
-                        <VanIcon />
-                      </span>
-                      {v.plateNumber}
-                    </div>
-                  </td>
-                  {weekDays.map((d, i) => {
-                    const booked = isBooked(v.id, d);
-                    const isToday = isSameDay(d, today);
-                    return (
-                      <td key={i} className={`border-b border-ink-900/5 p-1.5 ${isToday ? 'bg-navy-50/60' : ''}`}>
-                        <div
-                          title={booked ? 'ไม่ว่าง' : 'ว่าง'}
-                          className={`w-full h-9 rounded-md border transition-transform hover:scale-[1.03] cursor-default ${
-                            booked
-                              ? 'bg-brick-100 border-brick-600/40'
-                              : 'bg-sage-100 border-sage-600/30'
-                          }`}
-                        />
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          {canBook && (
+            <p className="text-sm text-ink-600 mb-3">เลือกวันที่รถว่างเพื่อยื่นคำขอ ระบบจะเติมวันที่ให้ ส่วนรถและคนขับเจ้าหน้าที่จะเป็นผู้มอบหมาย</p>
+          )}
+          <VehicleTimeline
+            vehicles={vehicles} bookings={bookings} weekDays={weekDays}
+            selected={selectedDay} onSelect={setSelectedDay} canBook={canBook}
+          />
+        </>
       )}
     </AppLayout>
   );

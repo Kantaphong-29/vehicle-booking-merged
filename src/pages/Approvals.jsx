@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import AppLayout from '../components/AppLayout.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 import BookingRow from '../components/BookingRow.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
@@ -16,11 +18,9 @@ export default function Approvals() {
   return (
     <AppLayout title="คำขอที่รออนุมัติ" subtitle="ตรวจสอบ มอบหมายรถและคนขับ แล้วอนุมัติหรือปฏิเสธคำขอ">
       {loading ? (
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       ) : bookings.length === 0 ? (
-        <p className="text-sm text-ink-500 border border-dashed border-ink-900/15 rounded-lg px-6 py-10 text-center">
-          ไม่มีคำขอที่รออนุมัติในขณะนี้
-        </p>
+        <EmptyState title="ไม่มีคำขอที่รออนุมัติในขณะนี้" hint="พิจารณาครบทุกคำขอแล้ว" />
       ) : (
         <div className="space-y-3">
           {bookings.map((b) => (

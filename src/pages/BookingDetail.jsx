@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import AppLayout from "../components/AppLayout.jsx";
+import TripProgress from "../components/TripProgress.jsx";
+import Loading from "../components/Loading.jsx";
+import Plate from "../components/Plate.jsx";
 import StatusStamp from "../components/StatusStamp.jsx";
 import DownloadPdfButton from "../components/DownloadPdfButton.jsx";
 import { useAuth } from "../api/AuthContext.jsx";
@@ -88,7 +91,7 @@ export default function BookingDetail() {
   if (loading) {
     return (
       <AppLayout title="รายละเอียดคำขอ">
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       </AppLayout>
     );
   }
@@ -113,18 +116,23 @@ export default function BookingDetail() {
       subtitle={`เลขที่คำขอ #${String(booking.id).padStart(5, "0")}`}
     >
       <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7 max-w-2xl mx-auto">
-        <div className="flex items-start justify-between mb-6">
+        <div className="flex items-start justify-between gap-4 mb-5">
           <div>
             <p className="font-display text-lg text-ink-900">{PURPOSE_LABELS[booking.purpose] || booking.purpose}</p>
             <p className="text-sm text-ink-500 mt-1">{booking.destination}</p>
           </div>
           <div className="flex flex-col items-end gap-2">
             <StatusStamp status={booking.status} />
-            {booking.status === 'APPROVED' && (
-              <DownloadPdfButton bookingId={booking.id} token={token} />
-            )}
           </div>
         </div>
+
+        <TripProgress booking={booking} />
+
+        {booking.status === 'APPROVED' && (
+          <div className="mb-6">
+            <DownloadPdfButton bookingId={booking.id} token={token} />
+          </div>
+        )}
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm mb-6">
           <Detail label="วัน-เวลาไป" value={fmt(booking.startDateTime)} />
@@ -183,7 +191,7 @@ export default function BookingDetail() {
         {(booking.vehicle || booking.driver) && (
           <div className="mb-6 px-4 py-3 bg-sage-100 rounded-md text-sm text-sage-600">
             {booking.vehicle && (
-              <p>รถที่มอบหมาย: {booking.vehicle.plateNumber}</p>
+              <p className="flex items-center gap-2 mb-1.5">รถที่มอบหมาย <Plate small>{booking.vehicle.plateNumber}</Plate></p>
             )}
             {booking.driver && (
               <p>

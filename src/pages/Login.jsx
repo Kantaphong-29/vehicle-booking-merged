@@ -56,9 +56,9 @@ const ICON_LOCK =
 
 function BrandPanel() {
   return (
-    <div className="relative hidden md:flex md:w-[40%] hero-bg flex-col justify-between overflow-hidden px-12 py-14">
+    <div className="relative hidden md:flex md:w-[40%] hero-sky flex-col justify-between overflow-hidden px-12 pt-14" style={{ '--ground': '76px' }}>
       <div className="relative">
-        <p className="text-xs text-white/50 tracking-wide">
+        <p className="text-xs text-white/70 tracking-wide">
           ระบบสารบรรณอิเล็กทรอนิกส์
         </p>
       </div>
@@ -82,8 +82,8 @@ function BrandPanel() {
       </div>
 
       <div className="relative">
-        <VanRoad className="mb-5" />
-        <p className="text-xs text-white/40 leading-relaxed">
+        <VanRoad className="-mx-12" />
+        <p className="-mx-12 px-12 h-[76px] flex items-center bg-[#0A2142] text-xs text-white/80 leading-relaxed">
           สำหรับเจ้าหน้าที่และบุคลากรที่ต้องการยื่นคำขอใช้รถตู้เพื่อไปราชการ
         </p>
       </div>

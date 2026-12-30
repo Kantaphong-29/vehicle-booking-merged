@@ -58,9 +58,9 @@ export const DEPARTMENT_GROUPS = [
 ];
 
 export const STATUS_CONFIG = {
-  PENDING:   { label: 'รออนุมัติ', color: 'text-amber-600', bg: 'bg-amber-100' },
-  APPROVED:  { label: 'อนุมัติแล้ว', color: 'text-sage-600', bg: 'bg-sage-100' },
-  REJECTED:  { label: 'ปฏิเสธ', color: 'text-brick-600', bg: 'bg-brick-100' },
-  COMPLETED: { label: 'เดินทางเสร็จสิ้น', color: 'text-navy-700', bg: 'bg-paper-100' },
-  CANCELLED: { label: 'ยกเลิกแล้ว', color: 'text-ink-500', bg: 'bg-paper-100' }
+  PENDING:   { label: 'รออนุมัติ', tone: '#D9992B', color: 'text-amber-600', bg: 'bg-amber-100' },
+  APPROVED:  { label: 'อนุมัติแล้ว', tone: '#2F8558', color: 'text-sage-600', bg: 'bg-sage-100' },
+  REJECTED:  { label: 'ปฏิเสธ', tone: '#C22B22', color: 'text-brick-600', bg: 'bg-brick-100' },
+  COMPLETED: { label: 'เดินทางเสร็จสิ้น', tone: '#2563AB', color: 'text-navy-700', bg: 'bg-paper-100' },
+  CANCELLED: { label: 'ยกเลิกแล้ว', tone: '#8A97AB', color: 'text-ink-500', bg: 'bg-paper-100' }
 };

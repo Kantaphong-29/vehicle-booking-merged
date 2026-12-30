@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
 import BookingRow from '../components/BookingRow.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
@@ -38,11 +40,9 @@ export default function BookingList() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       ) : bookings.length === 0 ? (
-        <p className="text-sm text-ink-500 border border-dashed border-ink-900/15 rounded-lg px-6 py-10 text-center">
-          ไม่พบคำขอในหมวดนี้
-        </p>
+        <EmptyState title="ไม่พบคำขอในหมวดนี้" hint="ลองเลือกสถานะอื่นด้านบน" />
       ) : (
         <div key={status} className="rise-list space-y-3">
           {bookings.map((b) => (

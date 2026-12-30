@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
+import Loading from '../components/Loading.jsx';
+import SeatMap from '../components/SeatMap.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
 import { PURPOSE_LABELS, TRIP_TYPE_LABELS } from '../constants.js';
@@ -29,6 +31,10 @@ export default function NewBooking() {
   const { token } = useAuth();
   const navigate = useNavigate();
 
+  // มาจากตารางรถว่าง (/new?date=YYYY-MM-DD): เติมวันที่ให้ เวลาตั้งต้น 08:30–16:30 แก้ได้
+  const [searchParams] = useSearchParams();
+  const pickedDate = /^\d{4}-\d{2}-\d{2}$/.test(searchParams.get('date') || '') ? searchParams.get('date') : '';
+
   const [form, setForm] = useState({
     purpose: 'SUPERVISION',
     purposeDetail: '',
@@ -36,8 +42,8 @@ export default function NewBooking() {
     street: '',
     province: '',
     route: '',
-    startDateTime: '',
-    endDateTime: '',
+    startDateTime: pickedDate && `${pickedDate}T08:30`,
+    endDateTime: pickedDate && `${pickedDate}T16:30`,
     pickupLocation: PICKUP_OPTIONS[0],
     pickupLocationOther: '',
     tripType: 'ROUND_TRIP',
@@ -143,7 +149,7 @@ export default function NewBooking() {
   if (fetching) {
     return (
       <AppLayout title="แก้ไขคำขอใช้รถตู้">
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       </AppLayout>
     );
   }
@@ -214,6 +220,7 @@ export default function NewBooking() {
         </Section>
 
         <Section title={`รายชื่อผู้ร่วมเดินทาง (ไม่เกิน ${MAX_PASSENGERS} คน)`}>
+          <SeatMap passengers={passengers} max={MAX_PASSENGERS} />
           <div className="space-y-2">
             {passengers.map((p, i) => (
               <div key={i} className="flex gap-2">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
+import Loading from '../components/Loading.jsx';
 import StatCard from '../components/StatCard.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
@@ -28,7 +29,7 @@ export default function AdminDashboard() {
       {error && <p className="text-sm text-brick-600 bg-brick-100 rounded-md px-3 py-2 mb-4">{error}</p>}
 
       {loading ? (
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       ) : stats && (
         <>
           <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5 sm:mb-8">
@@ -39,7 +40,7 @@ export default function AdminDashboard() {
 
           <div className="bg-paper-100 border border-ink-900/8 rounded-lg shadow-card p-4 sm:p-7">
             <h2 className="font-display text-lg text-ink-900 mb-1">กราฟสรุปสถิติการใช้รถตู้รายเดือน</h2>
-            <p className="text-xs text-ink-500 mb-6">นับจากคำขอที่ได้รับการอนุมัติแล้ว ย้อนหลัง 6 เดือน</p>
+            <p className="text-xs text-ink-500 mb-6">นับจากคำขอที่ได้รับการอนุมัติแล้ว ย้อนหลัง 6 เดือน (แท่งสีทองคือเดือนล่าสุด)</p>
 
             <MonthlyBarChart data={stats.monthlyUsage} />
           </div>
@@ -69,11 +70,11 @@ function MonthlyBarChart({ data }) {
         const heightPercent = (d.count / max) * 100;
         return (
           <div key={i} className="flex-1 flex flex-col items-center justify-end h-full">
-            <span className="text-xs text-ink-600 font-medium mb-1.5">{d.count}</span>
-            <div className="w-full max-w-[40px] flex items-end justify-center" style={{ height: '160px' }}>
+            <div className="w-full max-w-[48px] flex flex-col items-center justify-end border-b-2 border-ink-300" style={{ height: '160px' }}>
+              <span className="text-sm text-ink-900 font-medium mb-1">{d.count}</span>
               <div
-                className="w-full bg-navy-700 rounded-t-sm transition-all"
-                style={{ height: `${Math.max(heightPercent, 3)}%` }}
+                className={`w-full rounded-t-md ${i === data.length - 1 ? 'bg-gold-500' : 'bg-navy-600'}`}
+                style={{ height: `${heightPercent * 0.82}%` }}
                 title={`${d.month}: ${d.count} คำขอ`}
               />
             </div>

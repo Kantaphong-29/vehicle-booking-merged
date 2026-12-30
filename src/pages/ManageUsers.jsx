@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
+import Loading from '../components/Loading.jsx';
+import { Initial } from '../components/Plate.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
 
@@ -68,18 +70,21 @@ export default function ManageUsers() {
         {error && <p className="text-sm text-brick-600 bg-brick-100 rounded-md px-3 py-2 mb-5">{error}</p>}
 
         {loading ? (
-          <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+          <Loading />
         ) : users.length === 0 ? (
           <p className="text-sm text-ink-500 text-center py-8">ไม่พบผู้ใช้งานในระบบ</p>
         ) : (
           <div className="space-y-2">
             {users.map((u) => (
               <div key={u.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 px-4 py-3 bg-paper-50 border border-ink-900/8 rounded-md">
-                <div className="min-w-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Initial name={u.name} url={u.avatarUrl} />
+                  <div className="min-w-0">
                   <p className="text-sm font-medium text-ink-900 break-words sm:truncate">
                     {u.name} {u.id === currentUser.id && <span className="text-xs text-ink-500">(คุณ)</span>}
                   </p>
                   <p className="text-xs text-ink-500 mt-0.5 break-all sm:truncate">{u.email} {u.department ? `· ${u.department}` : ''}</p>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">

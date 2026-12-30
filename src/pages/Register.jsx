@@ -36,9 +36,9 @@ const ICON_BUILDING = 'M4 21V6l8-3 8 3v15M4 21h16M9 21v-4h6v4M9 10h.01M9 14h.01M
 
 function BrandPanel() {
   return (
-    <div className="relative hidden md:flex md:w-[40%] hero-bg flex-col justify-between overflow-hidden px-12 py-14">
+    <div className="relative hidden md:flex md:w-[40%] hero-sky flex-col justify-between overflow-hidden px-12 pt-14" style={{ '--ground': '76px' }}>
       <div className="relative">
-        <p className="text-xs text-white/50 tracking-wide">ระบบสารบรรณอิเล็กทรอนิกส์</p>
+        <p className="text-xs text-white/70 tracking-wide">ระบบสารบรรณอิเล็กทรอนิกส์</p>
       </div>
 
       <div className="relative">
@@ -54,8 +54,8 @@ function BrandPanel() {
       </div>
 
       <div className="relative">
-        <VanRoad className="mb-5" />
-        <p className="text-xs text-white/40 leading-relaxed">
+        <VanRoad className="-mx-12" />
+        <p className="-mx-12 px-12 h-[76px] flex items-center bg-[#0A2142] text-xs text-white/80 leading-relaxed">
           กรอกข้อมูลให้ครบถ้วนเพื่อใช้ยื่นคำขอใช้รถตู้ในนามหน่วยงานของท่าน
         </p>
       </div>

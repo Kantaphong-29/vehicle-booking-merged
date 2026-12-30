@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
+import EmptyState from '../components/EmptyState.jsx';
+import Loading from '../components/Loading.jsx';
+import Plate, { Initial, StatusPill } from '../components/Plate.jsx';
 import { useAuth } from '../api/AuthContext.jsx';
 import { api } from '../api/client.js';
 
@@ -138,22 +141,22 @@ function VehicleSection({ token }) {
       )}
 
       {loading ? (
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       ) : vehicles.length === 0 ? (
-        <p className="text-sm text-ink-500 border border-dashed border-ink-900/15 rounded-lg px-6 py-8 text-center">
-          ยังไม่มีรถตู้ในระบบ
-        </p>
+        <EmptyState title="ยังไม่มีรถตู้ในระบบ" />
       ) : (
         <div className="space-y-2">
           {vehicles.map((v) => (
             <div key={v.id} className="flex items-center justify-between px-4 py-3 bg-paper-50 border border-ink-900/8 rounded-md">
-              <div>
-                <p className="text-sm font-medium text-ink-900">{v.plateNumber} {v.brand ? `· ${v.brand} ${v.model || ''}` : ''}</p>
-                <p className="text-xs text-ink-500 mt-0.5">
-                  {v.seats ? `${v.seats} ที่นั่ง · ` : ''}{VEHICLE_STATUS_LABELS[v.status] || v.status}
-                </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0">
+                <Plate>{v.plateNumber}</Plate>
+                <div className="min-w-0">
+                  {v.brand && <p className="text-sm font-medium text-ink-900">{v.brand} {v.model || ''}</p>}
+                  {v.seats && <p className="text-xs text-ink-500 mt-0.5">{v.seats} ที่นั่ง</p>}
+                </div>
+                <StatusPill status={v.status} label={VEHICLE_STATUS_LABELS[v.status] || v.status} />
               </div>
-              <div className="flex gap-3">
+              <div className="flex gap-3 shrink-0 ml-3">
                 <button onClick={() => startEdit(v)} className="text-xs text-navy-800 font-medium hover:underline">แก้ไข</button>
                 <button onClick={() => handleDelete(v.id)} className="text-xs text-brick-600 font-medium hover:underline">ลบ</button>
               </div>
@@ -280,20 +283,24 @@ function DriverSection({ token }) {
       )}
 
       {loading ? (
-        <p className="text-sm text-ink-500">กำลังโหลดข้อมูล...</p>
+        <Loading />
       ) : drivers.length === 0 ? (
-        <p className="text-sm text-ink-500 border border-dashed border-ink-900/15 rounded-lg px-6 py-8 text-center">
-          ยังไม่มีพนักงานขับรถในระบบ
-        </p>
+        <EmptyState title="ยังไม่มีพนักงานขับรถในระบบ" />
       ) : (
         <div className="space-y-2">
           {drivers.map((d) => (
             <div key={d.id} className="flex items-center justify-between px-4 py-3 bg-paper-50 border border-ink-900/8 rounded-md">
-              <div>
-                <p className="text-sm font-medium text-ink-900">{d.name}</p>
-                <p className="text-xs text-ink-500 mt-0.5">{d.phone} · {DRIVER_STATUS_LABELS[d.status] || d.status}</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Initial name={d.name} />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-ink-900">{d.name}</p>
+                    <p className="text-xs text-ink-500 mt-0.5">{d.phone}</p>
+                  </div>
+                </div>
+                <StatusPill status={d.status} label={DRIVER_STATUS_LABELS[d.status] || d.status} />
               </div>
-              <div className="flex gap-3">
+              <div className="flex gap-3 shrink-0 ml-3">
                 <button onClick={() => startEdit(d)} className="text-xs text-navy-800 font-medium hover:underline">แก้ไข</button>
                 <button onClick={() => handleDelete(d.id)} className="text-xs text-brick-600 font-medium hover:underline">ลบ</button>
               </div>

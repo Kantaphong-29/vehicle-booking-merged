@@ -46,7 +46,7 @@ export default function Dashboard() {
             {isStaff ? 'ไปหน้ารออนุมัติ' : 'ยื่นคำขอใช้รถ'}
           </Link>
         </div>
-        <VanRoad className="-mt-1" />
+        <VanRoad className="-mt-4" />
       </div>
 
       <div className="rise-list grid grid-cols-3 gap-2 sm:gap-4 mb-5 sm:mb-8">

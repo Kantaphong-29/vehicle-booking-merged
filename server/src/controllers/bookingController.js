@@ -3,6 +3,11 @@ const { fillBookingPdf } = require('../utils/pdfFiller');
 
 const MAX_PASSENGERS = 10;
 
+// วันที่ผิดรูปแบบจะได้ NaN ซึ่งเทียบแล้วเป็น false เช่นกัน
+function endsAfterStart(start, end) {
+  return new Date(end).getTime() > new Date(start).getTime();
+}
+
 // POST /api/bookings
 // อาจารย์/บุคลากร (USER) สร้างคำขอใช้รถ
 async function createBooking(req, res) {
@@ -20,6 +25,9 @@ async function createBooking(req, res) {
       });
     }
 
+    if (!endsAfterStart(startDateTime, endDateTime)) {
+      return res.status(400).json({ message: 'วัน-เวลากลับต้องอยู่หลังวัน-เวลาไป' });
+    }
     if (!controllerName?.trim()) {
       return res.status(400).json({ message: 'กรุณากรอกชื่อผู้ควบคุมการไปราชการ' });
     }
@@ -86,6 +94,9 @@ async function updateBooking(req, res) {
       return res.status(400).json({
         message: 'กรุณากรอกวัตถุประสงค์, สถานที่ไปราชการ และวัน-เวลาไป-กลับให้ครบถ้วน'
       });
+    }
+    if (!endsAfterStart(startDateTime, endDateTime)) {
+      return res.status(400).json({ message: 'วัน-เวลากลับต้องอยู่หลังวัน-เวลาไป' });
     }
     if (!controllerName?.trim()) {
       return res.status(400).json({ message: 'กรุณากรอกชื่อผู้ควบคุมการไปราชการ' });

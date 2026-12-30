@@ -8,6 +8,7 @@ import { api } from '../api/client.js';
 import { PURPOSE_LABELS, TRIP_TYPE_LABELS } from '../constants.js';
 
 const MAX_PASSENGERS = 10;
+const END_TIME_MESSAGE = 'วัน-เวลากลับต้องอยู่หลังวัน-เวลาไป';
 
 const PICKUP_OPTIONS = [
   'ที่จอดรถคณะศึกษาศาสตร์',
@@ -111,11 +112,18 @@ export default function NewBooking() {
     setPassengers(passengers.filter((_, idx) => idx !== i));
   }
 
+  // ค่าจาก datetime-local เป็นรูปแบบ YYYY-MM-DDTHH:mm จึงเทียบเป็นข้อความได้เลย
+  const endsBeforeStart = Boolean(form.startDateTime && form.endDateTime && form.endDateTime <= form.startDateTime);
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
     if (!form.controllerName.trim()) {
       setError('กรุณากรอกชื่อผู้ควบคุมการไปราชการ');
+      return;
+    }
+    if (endsBeforeStart) {
+      setError(END_TIME_MESSAGE);
       return;
     }
     setLoading(true);
@@ -195,7 +203,8 @@ export default function NewBooking() {
         <Section title="รายละเอียดการเดินทาง">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="วัน-เวลาไป" type="datetime-local" value={form.startDateTime} onChange={set('startDateTime')} required />
-            <Field label="วัน-เวลากลับ" type="datetime-local" value={form.endDateTime} onChange={set('endDateTime')} required />
+            <Field label="วัน-เวลากลับ" type="datetime-local" value={form.endDateTime} onChange={set('endDateTime')} required
+              error={endsBeforeStart ? END_TIME_MESSAGE : ''} />
           </div>
 
           <Select label="ขอให้รถออกจาก" value={form.pickupLocation} onChange={set('pickupLocation')}>
@@ -278,11 +287,13 @@ function Section({ title, children }) {
   );
 }
 
-function Field({ label, ...props }) {
+function Field({ label, error, ...props }) {
   return (
     <div>
       <label className="block text-xs text-ink-500 mb-1.5">{label}</label>
-      <input {...props} className="w-full px-3.5 py-2.5 rounded-md border border-ink-900/15 bg-white text-sm focus:border-navy-600 focus:ring-1 focus:ring-navy-600 outline-none" />
+      <input {...props} aria-invalid={error ? true : undefined}
+        className={`w-full px-3.5 py-2.5 rounded-md border bg-white text-sm focus:border-navy-600 focus:ring-1 focus:ring-navy-600 outline-none ${error ? '!border-brick-600' : 'border-ink-900/15'}`} />
+      {error && <p role="alert" className="text-xs text-brick-600 mt-1.5">{error}</p>}
     </div>
   );
 }

@@ -90,7 +90,7 @@ h1, h2, h3 { font-family: "Sarabun", sans-serif; font-weight: 600; }
 .dark .uni-shade { fill: #1C3F70; }
 .dark .uni-roof { fill: #5580BA; }
 .dark .scene-windows { fill: #F0C36B; }
-.van-road { position: relative; height: 158px; overflow: hidden; }
+.van-road { position: relative; height: 172px; overflow: hidden; pointer-events: none; }
 .van-road > * { position: absolute; }
 .scene-land { left: 0; bottom: 14px; width: 100%; height: 126px; overflow: visible; }
 .scene-tarmac { left: 0; right: 0; bottom: 0; height: 15px; background: #0A2142; }

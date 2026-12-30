@@ -5,10 +5,17 @@ async function getVehicles(req, res) {
   res.json(vehicles);
 }
 
+// จำนวนที่นั่งไม่บังคับกรอก แต่ถ้ากรอกต้องเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป
+function isInvalidSeats(seats) {
+  return seats !== undefined && seats !== null && (!Number.isInteger(seats) || seats < 1);
+}
+const SEATS_MESSAGE = 'จำนวนที่นั่งต้องเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป';
+
 async function createVehicle(req, res) {
   try {
     const { plateNumber, brand, model, seats } = req.body;
     if (!plateNumber) return res.status(400).json({ message: 'กรุณาระบุหมายเลขทะเบียนรถ' });
+    if (isInvalidSeats(seats)) return res.status(400).json({ message: SEATS_MESSAGE });
 
     const vehicle = await prisma.vehicle.create({ data: { plateNumber, brand, model, seats } });
     res.status(201).json(vehicle);
@@ -22,6 +29,7 @@ async function updateVehicle(req, res) {
   try {
     const id = Number(req.params.id);
     const { plateNumber, brand, model, seats, status } = req.body;
+    if (isInvalidSeats(seats)) return res.status(400).json({ message: SEATS_MESSAGE });
     const vehicle = await prisma.vehicle.update({
       where: { id },
       data: { plateNumber, brand, model, seats, status }

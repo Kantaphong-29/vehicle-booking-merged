@@ -117,7 +117,7 @@ function VehicleSection({ token }) {
           <h3 className="font-display text-sm text-navy-800">{editingId ? 'แก้ไขข้อมูลรถตู้' : 'เพิ่มรถตู้ใหม่'}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="ทะเบียนรถ" value={form.plateNumber} onChange={(v) => setForm({ ...form, plateNumber: v })} required />
-            <Field label="จำนวนที่นั่ง" type="number" value={form.seats} onChange={(v) => setForm({ ...form, seats: v })} />
+            <Field label="จำนวนที่นั่ง" type="number" min="1" step="1" value={form.seats} onChange={(v) => setForm({ ...form, seats: v })} />
             <Field label="ยี่ห้อ" value={form.brand} onChange={(v) => setForm({ ...form, brand: v })} />
             <Field label="รุ่น" value={form.model} onChange={(v) => setForm({ ...form, model: v })} />
           </div>
@@ -316,12 +316,12 @@ const DRIVER_STATUS_LABELS = { AVAILABLE: 'พร้อมปฏิบัติ�
 
 /* ========================= ฟอร์มย่อยใช้ร่วมกัน ========================= */
 
-function Field({ label, value, onChange, type = 'text', required = false }) {
+function Field({ label, value, onChange, type = 'text', required = false, ...rest }) {
   return (
     <div>
       <label className="block text-xs text-ink-500 mb-1.5">{label}</label>
       <input
-        type={type} value={value} required={required}
+        type={type} value={value} required={required} {...rest}
         onChange={(e) => onChange(e.target.value)}
         className="w-full px-3.5 py-2.5 rounded-md border border-ink-900/15 bg-white text-sm focus:border-navy-600 focus:ring-1 focus:ring-navy-600 outline-none"
       />
